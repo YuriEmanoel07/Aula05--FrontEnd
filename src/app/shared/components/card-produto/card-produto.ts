@@ -13,6 +13,6 @@ export class CardProduto {
   @Input() promocao: boolean = true;
   @Input() idProduto: number = 0;
   @Input() dataValidade: string = '';
-  @Input() precoProduto : number = 0;
+ @Input() precoProduto: number = 0;
 
 }

@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">CRUD Angular</a>
+    <a class="navbar-brand" routerLink="/">CRUD Angular</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -14,14 +14,14 @@
             Produtos
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/produtos">Listar Produtos</a></li>
-            <li><a class="dropdown-item" href="/produtos-cadastrar">Cadastrar Produtos</a></li>
+            <li><a class="dropdown-item" routerLink="/produtos">Listar Produtos</a></li>
+            <li><a class="dropdown-item" routerLink="/produtos-cadastrar">Cadastrar Produtos</a></li>
           </ul>
         </li>
       </ul>
-      <form class="d-flex" role="search">
-        <button class="btn btn-outline-primary" type="submit">Sair</button>
-      </form>
+      <div class="d-flex">
+        <button class="btn btn-outline-primary" type="button" (click)="sair()">Sair</button>
+      </div>
     </div>
   </div>
 </nav>

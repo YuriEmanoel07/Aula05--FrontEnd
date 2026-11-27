@@ -11,6 +11,12 @@ import { CadastrarProduto } from './components/produtos/cadastrar-produto/cadast
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from './shared/shared-module';
 import { provideHttpClient } from '@angular/common/http';
+import { provideToastr} from 'ngx-toastr';
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
+
+registerLocaleData(localePt);
+
 
 @NgModule({
   declarations: [
@@ -31,6 +37,7 @@ import { provideHttpClient } from '@angular/common/http';
     provideBrowserGlobalErrorListeners(),
     {provide: LOCALE_ID, useValue: 'pt-BR'},
     provideHttpClient(),
+    provideToastr()
   ],
   bootstrap: [App],
 })

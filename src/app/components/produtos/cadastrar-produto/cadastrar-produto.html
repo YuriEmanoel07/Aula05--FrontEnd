@@ -22,13 +22,13 @@
       </div>
       <div class="col-md-6">
         <label for="precoProduto">Preço do Produto: </label>
-        <input type="number" class="form-control" placeholder="0.00" name="preco" [(ngModel)]="preco" />
+        <input type="number" class="form-control" placeholder="0.00" name="preco" [(ngModel)]="precoProduto" />
       </div>
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-default" routerLink="/produtos">Voltar</button>
-        <button class="btn btn-success float-end" (click)="salvarProduto()" >Salvar</button>
+        <button type="button" class="btn btn-default" routerLink="/produtos">Voltar</button>
+        <button type="button" class="btn btn-success float-end" (click)="salvarProduto()" >Salvar</button>
       </div>
     </div>
   </form>
@@ -38,5 +38,5 @@
 <div class="card">
   <p>Nome: {{nome}}</p>
   <p>Validade:{{validade}} </p>
-  <p>Preço:{{preco}} </p>
+  <p>Preço:{{precoProduto}} </p>
 </div>

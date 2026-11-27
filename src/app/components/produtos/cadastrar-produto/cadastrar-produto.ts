@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { Produtos } from '../../../services/produtos'; // confirme o nome da classe exportada em services/produtos.ts
+import { IProduto } from '../../../model/IProduto.model';
 
 @Component({
   selector: 'app-cadastrar-produto',
@@ -7,14 +10,30 @@ import { Component } from '@angular/core';
   templateUrl: './cadastrar-produto.html',
 })
 export class CadastrarProduto {
-  nome : string = '';
-  validade : string = '';
-  preco : number =0;
+  nome: string = '';
+  validade: string = '';
+  precoProduto: number = 0;
 
-  salvarProduto():void{
-    console.log('Nome: ', this.nome);
-    console.log('Validade: ', this.validade);
-    console.log('Preço: ', this.preco);
-    alert('Salvo com sucesso!')
-  };
+  constructor(
+    private produtosService: Produtos,
+    private router: Router
+  ) {}
+
+  salvarProduto(): void {
+    const produto: IProduto = {
+      nome: this.nome,
+      validade: new Date(this.validade),
+      precoProduto  : this.precoProduto // mapeia precoProduto do formulário para preco do model
+    };
+
+    this.produtosService.cadastrar(produto).subscribe({
+      next: (retorno) => {
+        alert('Salvo com sucesso!');
+        this.router.navigate(['/produtos']);
+      },
+      error: (erro) => {
+        console.error('Erro ao cadastrar:', erro);
+      }
+    });
+  }
 }

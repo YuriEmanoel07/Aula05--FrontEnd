@@ -1,4 +1,3 @@
-
 <h1 class="my-3 text-primary">
     Listar Produtos
     <button routerLink="/produtos-cadastrar" class="btn btn-success mt-2 float-end">Cadastrar</button>
@@ -21,12 +20,12 @@
                 <td>{{prod.id}} </td>
                 <td>{{prod.nome}} </td>
                 <td>{{prod.validade | date: 'shortDate'}}</td>
-                <td>{{prod.preco | currency: 'BRL'}} </td>
+                <td>{{prod.precoProduto | currency: 'BRL'}} </td>
                 <td>
-                    <button class="btn btn-warning">
+                    <button class="btn btn-warning" routerLink="/produtos-atualizar/{{prod.id}}">
                         <i class="fas fa-edit"></i>
                     </button>
-                    <button class="btn btn-danger ms-2">
+                    <button class="btn btn-danger ms-2" (click)="deletar(prod)">
                         <i class="fas fa-trash"></i>
                     </button>
                 </td>
